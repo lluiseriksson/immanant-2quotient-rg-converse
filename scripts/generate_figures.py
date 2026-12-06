@@ -258,7 +258,7 @@ def make_fig3():
     handles = [
         Patch(facecolor="#c7e9c0", edgecolor="#74c476", label=r"Prior (ARR-2026-53120VGD659Z9V4G): $s\leq 3$, $w\leq 2$, or $n\leq 22$"),
         Patch(facecolor="#9ecae1", edgecolor="#3182bd", label=r"NEW unconditional all-$s$ bands: $w\in\{3,4\}$ (Theorem 3)"),
-        Patch(facecolor="#fdd0a2", edgecolor="#e6550d", label=r"Remaining finite-$s$ open sector ($s\geq 4, w\geq 5, n\geq 24$); odd $b$ & large-$s$ RG resolved"),
+        Patch(facecolor="#fdd0a2", edgecolor="#e6550d", label=r"Remaining finite-$s$ open sector ($s\geq 4, w\geq 5, n\geq 24$); odd $b$ ($s\geq w-1$) & large-$s$ RG resolved"),
         Patch(facecolor="#fdd0a2", edgecolor="#99000d", lw=2.2, label=r"New minimal open frontier points: $n=24$ ($s=4,w=7$) and $n=25$ ($s=5,w=5$)"),
     ]
     ax.set_xlim(-0.62, 13.75)
