@@ -1,0 +1,285 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.80cm,top=1.78cm,bottom=1.85cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SYT}{\mathrm{SYT}}
+\newcommand{\vertq}{\lambda^{\mathrm{vert}}}
+\newcommand{\horizq}{\lambda^{\mathrm{horiz}}}
+
+\title{\vspace{-1.0cm}\textbf{2-Quotient Renormalization-Group Self-Similarity, Exact 2-Abacus Hook Factorization, and All-$n$ Real-Rootedness Classification of Weight-3 and Weight-4 Signed Immanant Matching Polynomials}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher, \"Ostersund, Sweden. Contact: \texttt{editor@airr.science}. Prepared under \texttt{AIRR-FOUNDER-1.0} with autonomous discovery, Lean 4.36.0 formalization, and exact-$\mathbb{Q}$ verification assistance from Google Antigravity. Code/Lean/data: MIT; manuscript/figures: CC-BY-4.0.}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.55cm}
+
+\begin{abstract}
+\noindent
+For a positively edge-weighted graph $G=(V,E,w)$ on $n$ vertices and a partition $\lambda\vdash n$, the signed-averaged immanant matching polynomial $\mu_G^\lambda(x)=\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^k\gamma_k(\lambda)m_k(G)x^{n-2k}$, with normalized involution character $\gamma_k(\lambda)=(-1)^k\chi^\lambda(2^k 1^{n-2k})/f^\lambda$, generalizes the classical Heilmann--Lieb matching polynomial ($\lambda=(1^n)$). Recent work \cite{eriksson2026immanant} proved universal real-rootedness for all staircase-plus-vertical-tail partitions $\lambda_{s,w}$ ($2$-core $\delta_s=(s,s-1,\dots,1)$, oriented $2$-quotient $((1^w),\emptyset)$) and established the converse for $s\le 3$, $w_2(\lambda)\le 2$, and $n\le 22$, leaving the complete all-$n$ classification for $s\ge 4, w_2(\lambda)\ge 3$ as Open Problem~8.1. Here we advance Open Problem~8.1 on two complementary fronts. First, we establish an exact $2$-abacus hook factorization with cross-runner factor $\Phi_s(\mu,\nu)$ across all oriented $2$-quotients $(\mu,\nu)$ ($|\mu|=a,|\nu|=b,a+b=w$), deduce the weight-$2$ collapse $d_{v11}+d_{v2}=d_{vh}$ and universal closed forms for the top-end ratio $R_2(\lambda)=\gamma_{w-2}(\lambda)/\gamma_w(\lambda)$ and second content moment $C_2(\lambda)$, and prove the exact Littlewood--hook $2$-sign law yielding the parity obstruction $\operatorname{sgn}(\gamma_w(\lambda))=(-1)^b$ whenever $s\ge w-1$ (eliminating every odd-$b$ partition in the stable core regime, including all $s\ge 4, w\in\{3,4\}$). Second, setting $S:=2s+1$ (which eliminates $O(1/S)$ corrections in the matching binomial factors via $8c=S^2-1$) and applying finite differences to Jucys--Murphy traces, we prove an exact \emph{$2$-Quotient Renormalization-Group (RG) Self-Similarity Theorem} for all fixed $(\mu,\nu)$ as $s\to\infty$: macroscopically $s^w Q_{\lambda(s;\mu,\nu)}(y/s)\to(y-4)^a(y+4)^b$ (producing $b$ negative-disk roots near $z=-4/s$ whenever $b\ge 1$), while microscopically zooming at $z=\frac{4}{s}+\frac{4u}{s^{3/2}}$ recovers identically the complete-graph immanant polynomial $\mu_{K_a}^\mu(u)$ (and $(-1)^a\mu_{K_b}^{\nu'}(u)$ at $z=-\frac{4}{s}+\frac{4u}{s^{3/2}}$ after dividing by $(8/s)^a$). At the critical triple-root staircase quotient $\mu=(2,1)$ ($w=3$), we compute the exact next-order $O(s^{-1/2})$ perturbation $M_1(u)=\frac{3}{2}u^2-2$, driven by the $3$-cycle character constant $c_0((2,1))=4\chi^{(2,1)}(3)/f^{(2,1)}=-2\neq 0$, forcing Puiseux cube-root splitting $u\sim 2^{1/3}s^{-1/6}e^{2\pi i k/3}$. Third, using twelve exact symbolic $\mathbb{Z}[s]$ polynomial identities and shifted positivity certificates ($\Delta_3(s)<0$, $\mathcal{I}_4(s)>0$, $\Delta_4(s)<0$), we unconditionally resolve Open Problem~8.1 for all $2$-weights $w_2(\lambda)\in\{3,4\}$ across every $s\ge 0$ (all $n\ge 1$), raising the minimal remaining open dimension to $n=24$ ($s=4,w=7$). All algebraic identities, symbolic $\mathbb{Z}[s]$ discriminant/invariant factorizations, and all-$s$ shift certificates are mechanized in 30 constructive Lean 4.36.0 theorems (\texttt{-DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 Classical.choice}), while finite-$n$ hook factorizations ($185/185$), Murnaghan--Nakayama audits ($140/140$), symbolic polynomial matches, and exact multiplicity-aware Sturm root counts are verified by an AST-audited zero-float exact-$\mathbb{Q}$ engine (\texttt{C01--C16}) and 69 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $G=(V,E,w)$ be a simple graph on $n$ vertices with positive edge weights $w_e>0$. For an irreducible representation $V^\lambda$ of the symmetric group $S_n$ ($\lambda\vdash n$, dimension $f^\lambda$), the \emph{signed-averaged immanant matching polynomial} \cite{eriksson2026immanant} is
+\begin{equation}\label{eq:muG}
+\mu_G^\lambda(x) \;:=\; \sum_{k=0}^{\lfloor n/2\rfloor} (-1)^k \gamma_k(\lambda)\, m_k(G)\, x^{n-2k},
+\qquad \gamma_k(\lambda) \;:=\; (-1)^k \frac{\chi^\lambda(2^k 1^{n-2k})}{f^\lambda},
+\end{equation}
+where $m_k(G)$ is the weighted sum of $k$-matchings of $G$. When $\lambda=(1^n)$, $\gamma_k(1^n)=1$ for all $k$ and $\mu_G^{(1^n)}(x)$ is the classical matching polynomial proved universally real-rooted by Heilmann and Lieb \cite{heilmann1972theory}. By the Szeg\H{o}--M\"obius reduction \cite{eriksson2026immanant,borcea2009lee}, $\mu_G^\lambda(x)$ is real-rooted for all positively edge-weighted graphs $G$ on $n$ vertices if and only if $\mu_{M_m}^\lambda(x)$ is real-rooted on the $m$-edge matching $M_m$ ($m=\lfloor n/2\rfloor$).
+
+Every partition $\lambda\vdash n$ decomposes uniquely on the James--Kerber $2$-abacus \cite{littlewood1951modular,james1981representation} into a staircase $2$-core $\delta_s=(s,s-1,\dots,1)$ of size $c=c(s)=\binom{s+1}{2}$, $2$-weight $w=w_2(\lambda)=(n-c)/2$, and oriented $2$-quotient $(\mu,\nu)=(\vertq,\horizq)$ with $|\mu|=a$, $|\nu|=b$, $a+b=w$, oriented so that $((1),\emptyset)$ produces the vertical-tail partition $\lambda_{s,1}$ (content sum $C_1(\lambda_{s,1})=-(2s+1)$) and $(\emptyset,(1))$ produces $\lambda'_{s,1}$ ($C_1(\lambda'_{s,1})=+(2s+1)$). We write $\lambda=\lambda(s;\mu,\nu)$, with $\lambda_{s,w}:=\lambda(s;(1^w),\emptyset)$. Because $\chi^\lambda(2^k 1^{n-2k})=0$ for $k>w$, the matching polynomial on $M_m$ ($m=\lfloor n/2\rfloor$) factors as $\mu_{M_m}^\lambda(x)=x^{n-2w}Q_\lambda(x^2)$, where
+\begin{equation}\label{eq:Qdef}
+Q_\lambda(z) \;:=\; \sum_{k=0}^{w} (-1)^k \binom{m}{k} \gamma_k(\lambda)\, z^{w-k}, \qquad m=\lfloor n/2\rfloor = w + \lfloor c/2\rfloor.
+\end{equation}
+Thus $\mu_{M_m}^\lambda(x)$ is real-rooted if and only if all $w$ roots of $Q_\lambda(z)$ are real and nonnegative. In \cite{eriksson2026immanant}, it was proved that every $\lambda_{s,w}$ is universally real-rooted (via Jacobi polynomials) and that the converse holds for $s\le 3$ (all $w$), $w\le 2$ (all $s$), and $n\le 22$ (all $4{,}506$ partitions), posing the remaining sector $s\ge 4, w\ge 3$ ($n\ge 23$) as Open Problem~8.1.
+
+Define box content sums $C_p(\tau):=\sum_{\square\in\tau} c(\square)^p$ ($c(i,j)=j-i$, $p\in\{1,2\}$) and $P_4(s):=(c+4)(c+3)(c+2)(c+1)$.
+
+\begin{theorem}[Exact $2$-Abacus Hook Factorization, Weight-$2$ Collapse, $R_2$, $C_2$, and Parity Obstruction]\label{thm:abacus}
+Let $s\ge 1$, $S:=2s+1$, $c=\binom{s+1}{2}$, and let $\lambda=\lambda(s;\mu,\nu)\vdash n=c+2w$ have oriented $2$-quotient $(\mu,\nu)$ with $|\mu|=a$, $|\nu|=b$, $a+b=w$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Exact $2$-Abacus Hook Factorization:}
+\begin{equation}\label{eq:hookfac}
+\frac{f^{\lambda(s;\mu,\nu)}}{f^{\delta_s}}
+\;=\; \frac{(c+2w)!}{c!\,2^w}\,\frac{f^\mu}{a!}\,\frac{f^\nu}{b!}
+\prod_{\square\in\mu}\frac{1}{|S-2c(\square)|}
+\prod_{\square\in\nu}\frac{1}{|S+2c(\square)|}\cdot\Phi_s(\mu,\nu),
+\end{equation}
+where the cross-runner hook interaction factor is
+\begin{equation}\label{eq:phi}
+\Phi_s(\mu,\nu) \;:=\; \prod_{(\square_1,\square_2)\in\mu\times\nu} \frac{\big(S-2c(\square_1)+2c(\square_2)\big)^2}{\big|\big(S-2c(\square_1)+2c(\square_2)\big)^2 - 4\big|}.
+\end{equation}
+(For $s\ge w-1$, every box satisfies $c(\square_1)\le a-1$ and $-c(\square_2)\le b-1$, so $S-2c(\square_1)+2c(\square_2)\ge 2(s-w)+5\ge 3>2$ and all factors inside $|\cdot|$ are strictly positive.)
+\item \textbf{Weight-$2$ Dimension Collapse \& Closed-Form $R_2(\lambda)$:} The five weight-$2$ dimension ratios $d_\tau:=f^\tau/f^{\delta_s}$ above $\delta_s$ satisfy
+\begin{equation}\label{eq:w2collapse}
+d_{v11}=d_{h2}=\frac{P_4(s)}{8(2s+1)(2s+3)},\quad
+d_{v2}=d_{h11}=\frac{P_4(s)}{8(2s-1)(2s+1)},\quad
+d_{vh}=d_{v11}+d_{v2}=\frac{P_4(s)}{4(2s-1)(2s+3)},
+\end{equation}
+yielding for every $s\ge 1$ and $w\ge 2$ the universal top-end ratio
+\begin{equation}\label{eq:R2}
+R_2(\lambda) \;:=\; \frac{\gamma_{w-2}(\lambda)}{\gamma_w(\lambda)}
+\;=\; \frac{P_4(s)}{8w(w-1)(2s-1)(2s+3)}\!\left[(a-b)^2 - w + \frac{4}{2s+1}\big(C_1(\mu)-C_1(\nu)\big)\right].
+\end{equation}
+\item \textbf{Exact Second Content Moment:} For every $s\ge 0$ and every $(\mu,\nu)$,
+\begin{equation}\label{eq:C2}
+C_2(\lambda) - \frac{s(s-1)(s+1)(s+2)}{12} \;=\; w(2s^2+2s+1) - 4(2s+1)\big(C_1(\mu)-C_1(\nu)\big) + 8\big(C_2(\mu)+C_2(\nu)\big).
+\end{equation}
+\item \textbf{Exact $2$-Sign Law and Stable Parity Obstruction:} For every $s\ge 1$ and every $(\mu,\nu)$, the sign of $\gamma_w(\lambda)$ coincides identically with $(-1)^b$ times the sign of the signed hook denominator in \eqref{eq:hookfac}--\eqref{eq:phi}:
+\begin{equation}\label{eq:2sign}
+\operatorname{sgn}\big(\gamma_w(\lambda)\big) \;=\; (-1)^b \prod_{\square\in\mu}\operatorname{sgn}\big(S-2c(\square)\big)
+\prod_{\square\in\nu}\operatorname{sgn}\big(S+2c(\square)\big)
+\prod_{(\square_1,\square_2)\in\mu\times\nu}\operatorname{sgn}\!\big((S-2c(\square_1)+2c(\square_2))^2-4\big).
+\end{equation}
+In particular, whenever $s\ge w-1$, $\operatorname{sgn}(\gamma_w(\lambda))=(-1)^b$ unconditionally; hence every partition with $s\ge w-1$ and odd $b=|\horizq|$ has $\gamma_w(\lambda)<0$, forcing a strictly negative real root of $Q_\lambda(z)$ and non-real roots of $\mu_{M_{\lfloor n/2\rfloor}}^\lambda(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[2-Quotient Bimodal Collapse, Microscopic RG Self-Similarity, and $3$-Cycle Puiseux Splitting]\label{thm:rg}
+Fix any pair of partitions $(\mu,\nu)$ with $|\mu|=a$, $|\nu|=b$, $a+b=w\ge 1$, and consider the family $\lambda(s;\mu,\nu)\vdash \binom{s+1}{2}+2w$ as $s\to\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Macroscopic Bimodal Collapse ($O(1/s)$):} Uniformly on compact subsets of $\mathbb{C}$,
+\begin{equation}\label{eq:bimodal}
+\lim_{s\to\infty} s^w\, Q_{\lambda(s;\mu,\nu)}\!\left(\frac{y}{s}\right) \;=\; (y-4)^a (y+4)^b.
+\end{equation}
+In particular, whenever $b=|\nu|\ge 1$, there exists $S_0(\mu,\nu)$ such that for every $s\ge S_0(\mu,\nu)$, $Q_{\lambda(s;\mu,\nu)}(z)$ has $b$ roots inside $|z+4/s|<1/s$ (strictly in $\operatorname{Re}(z)<0$), so $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ fails real-rootedness.
+\item \textbf{Microscopic RG Self-Similarity ($O(s^{-3/2})$):} Zooming into the positive cluster $z=\frac{4}{s}+\frac{4u}{s^{3/2}}$ yields identically the complete-graph immanant matching polynomial of $\mu$ on $K_a$:
+\begin{equation}\label{eq:rg_pos}
+\lim_{s\to\infty} \left(\frac{s^{3/2}}{4}\right)^a \frac{Q_{\lambda(s;\mu,\nu)}\!\left(\frac{4}{s}+\frac{4u}{s^{3/2}}\right)}{(8/s)^b}
+\;=\; \mu_{K_a}^\mu(u) \;=\; \sum_{d=0}^{\lfloor a/2\rfloor} \frac{a!}{2^d d!(a-2d)!}\frac{\chi^\mu(2^d 1^{a-2d})}{f^\mu}\,u^{a-2d}.
+\end{equation}
+Symmetrically, zooming into the negative cluster $z=-\frac{4}{s}+\frac{4u}{s^{3/2}}$ yields
+\begin{equation}\label{eq:rg_neg}
+\lim_{s\to\infty} \left(\frac{s^{3/2}}{4}\right)^b \frac{Q_{\lambda(s;\mu,\nu)}\!\left(-\frac{4}{s}+\frac{4u}{s^{3/2}}\right)}{(8/s)^a}
+\;=\; (-1)^a\,\mu_{K_b}^{\nu'}(u),
+\end{equation}
+where $\nu'$ denotes the conjugate partition of $\nu$.
+\item \textbf{Asymptotic Converse \& $3$-Cycle Puiseux Splitting:} If $b\ge 1$, or if $b=0$ and $\mu_{K_w}^\mu(u)$ has a non-real root, then $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ fails real-rootedness for all sufficiently large $s$. At the critical triple-root staircase quotient $\mu=(2,1)$ ($w=3$, where $\mu_{K_3}^{(2,1)}(u)=u^3$), the exact $O(s^{-1/2})$ expansion is
+\begin{equation}\label{eq:puiseux}
+\left(\frac{s^{3/2}}{4}\right)^3 Q_{\lambda(s;(2,1),\emptyset)}\!\left(\frac{4}{s}+\frac{4u}{s^{3/2}}\right)
+\;=\; u^3 + \frac{1}{\sqrt{s}}\!\left(\frac{3}{2}u^2 - 2\right) + O\!\left(\frac{1}{s}\right),
+\end{equation}
+where the constant term $c_0((2,1)):=4\chi^{(2,1)}(3)/f^{(2,1)}+\frac{1}{2}C_1((2,1))=-2\neq 0$ is driven by the $3$-cycle character, forcing cube-root Puiseux splitting $u = 2^{1/3} s^{-1/6} e^{2\pi i k/3}(1+o(1))$ ($k=0,1,2$) into one real root and a non-real conjugate pair.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional All-$n$ Classification for $w_2(\lambda)\in\{3,4\}$]\label{thm:w34}
+For every $n\ge 1$ and every partition $\lambda\vdash n$ with $2$-weight $w_2(\lambda)\in\{3,4\}$ (and arbitrary $2$-core $\delta_s$, $s\ge 0$), $\mu_G^\lambda(x)$ is real-rooted for all positively edge-weighted graphs $G$ on $n$ vertices if and only if $\lambda=\lambda_{s,w}$. Combined with \cite{eriksson2026immanant} ($s\le 3$, $w_2\le 2$, $n\le 22$), every remaining open case of Open Problem~8.1 satisfies $s\ge 4$, $w_2(\lambda)\ge 5$, and $n\ge 24$ (minimal open pair $s=4,w=7,n=24$).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_bimodal_collapse_and_rg_self_similarity.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Macroscopic bimodal collapse of $s\cdot\mathrm{roots}(Q_\lambda)$ toward $y=\pm 4$ for $(\mu,\nu)=((1^3),(1^2))$ across $s=4,8,14$ ($b=2$ roots enter $\operatorname{Re}(y)<0$ and approach the purely imaginary limit $\mu_{K_2}^{(2)}(u)=u^2+1$). \textbf{(b)} Microscopic RG convergence of $u=(sz-4)\sqrt{s}/4$ at $s=14$ (filled) to the exact complete-graph immanant roots $\mu_{K_5}^\mu(u)$ (hollow) for $\mu\in\{(1^5),(2,2,1),(3,1,1)\}$.}\label{fig:rg}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:abacus} (Exact $2$-Abacus Structure)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:abacus}]
+(a) On the James--Kerber $2$-abacus \cite{james1981representation} with $k=s+2M$ beads ($M\gg w$), the $2$-core $\delta_s$ occupies positions $E_0=\{0,2,\dots,2M-2\}$ on the shorter runner ($M$ beads) and $O_0=\{1,3,\dots,2(M+s)-1\}$ on the longer runner ($M+s$ beads). Adding $\mu$ to the shorter runner (which gives $C_1(\lambda_{s,1})=-(2s+1)$) and $\nu$ to the longer runner maps bead positions to $2(M-i+\mu_i)$ ($1\le i\le M$) and $2(M+s-j+\nu_j)+1$ ($1\le j\le M+s$). Recall the hook-length product formula $f^\lambda = n!\prod_{x>y}(x-y)/\prod_x x!$, where $x,y$ range over the $\beta$-numbers of $\lambda$. Partitioning pairs $(x,y)$ by parity splits $f^{\lambda(s;\mu,\nu)}/f^{\delta_s}$ into: (i) the factorial prefactor $(c+2w)!/c!$, (ii) same-runner differences, which yield $2^{-w}(f^\mu/a!)(f^\nu/b!)$ because each runner's $\beta$-numbers are scaled by $2$, and (iii) cross-runner differences $|x-y|$ between the $\mu$-runner and the $\nu$-runner. Writing each shifted runner bead in Frobenius coordinates relative to the core sea gives a telescoping product over boxes $\square\in\mu$ (contributing $1/|S-2c(\square)|$ against the unperturbed $\nu$-sea), boxes $\square\in\nu$ (contributing $1/|S+2c(\square)|$ against the unperturbed $\mu$-sea), and cross-runner box pairs $(\square_1,\square_2)\in\mu\times\nu$ whose two-bead displacement shifts the pair difference by $\pm 2$ relative to $D=S-2c(\square_1)+2c(\square_2)$, yielding $\Phi_s(\mu,\nu)$ in \eqref{eq:phi} (verified verbatim across all $185$ partitions for $s\le 5, w\le 4$ in \texttt{C01}).
+
+(b) Specializing \eqref{eq:hookfac}--\eqref{eq:phi} to the five weight-$2$ quotients gives $d_{v11}=d_{h2}=\frac{P_4(s)}{8(2s+1)(2s+3)}$, $d_{v2}=d_{h11}=\frac{P_4(s)}{8(2s-1)(2s+1)}$, and $d_{vh}=\frac{P_4(s)}{4(2s+1)^2}\cdot\frac{(2s+1)^2}{(2s-1)(2s+3)}=\frac{P_4(s)}{4(2s-1)(2s+3)}$. Since $(2s-1)+(2s+3)=2(2s+1)$ and $(2s+3)-(2s-1)=4$ (Lean Theorems~8--9), we obtain $d_{v11}+d_{v2}=d_{vh}$ and $d_{v2}-d_{v11}=\frac{P_4(s)}{2(2s-1)(2s+1)(2s+3)}$ (\texttt{C02}). By the Littlewood--Farahat $2$-sign theorem on the $2$-abacus \cite{littlewood1951modular,macdonald1995symmetric}, every sequence of $w$ domino removals from $\lambda$ to $\delta_s$ carries the same sign $\epsilon_2(\lambda)\in\{\pm 1\}$, so $\chi^\lambda(2^w 1^c)=\epsilon_2(\lambda) f^{\delta_s}\binom{w}{a}f^\mu f^\nu$, whereas removing $w-2$ dominoes to leave a weight-$2$ target $\tau$ with $2$-quotient $(\alpha,\beta)$ carries the exact relative sign $\epsilon_2(\lambda)\epsilon_2(\tau)$ (with $\epsilon_2(\tau)=+1$ for $\tau\in\{v11,v2,h11,h2\}$ and $\epsilon_2(\tau)=-1$ for $\tau=vh$, since $s\ge 1=2-1$ lies in the stable regime for every weight-$2$ target). Dividing $\gamma_{w-2}(\lambda)=(-1)^{w-2}\chi^\lambda(2^{w-2}1^{c+4})/f^\lambda$ by $\gamma_w(\lambda)=(-1)^w\chi^\lambda(2^w 1^c)/f^\lambda$ cancels $\epsilon_2(\lambda)$ identically for every $s\ge 1$ and yields
+\[
+w(w-1)R_2(\lambda)
+= a(a-1)\!\left(d_{v11}\frac{f^{\mu/(1,1)}}{f^\mu}+d_{v2}\frac{f^{\mu/(2)}}{f^\mu}\right)
++ b(b-1)\!\left(d_{h11}\frac{f^{\nu/(1,1)}}{f^\nu}+d_{h2}\frac{f^{\nu/(2)}}{f^\nu}\right)
+- d_{vh}\,ab.
+\]
+For any $\mu\vdash a$, $f^{\mu/(2)}+f^{\mu/(1,1)}=f^\mu$ and (for $a\ge 2$) $f^{\mu/(2)}-f^{\mu/(1,1)}=\chi^\mu(2,1^{a-2})=\frac{C_1(\mu)}{\binom{a}{2}}f^\mu$, so the cleared identities $a(a-1)\frac{f^{\mu/(2)}}{f^\mu}=\binom{a}{2}+C_1(\mu)$ and $a(a-1)\frac{f^{\mu/(1,1)}}{f^\mu}=\binom{a}{2}-C_1(\mu)$ hold for all $a\ge 0$ (and identically for $\nu$). Substituting $d_{h2}=d_{v11}$, $d_{h11}=d_{v2}$, $d_{v11}+d_{v2}=d_{vh}$, and $a(a-1)+b(b-1)-2ab=(a-b)^2-w$ (Lean Theorem~10) collapses the sum directly into \eqref{eq:R2} (verified $140/140$ in \texttt{C03}).
+
+(c) For any partition with $\beta$-numbers $\beta_i=\lambda_i+k-i$, direct row summation gives
+\[
+\sum_{j=1}^{\lambda_i}(j-i)^2 = \frac{1}{3}\beta_i^3 - \left(k-\tfrac{1}{2}\right)\beta_i^2 + \left(k^2-k+\tfrac{1}{6}\right)\beta_i + \mathrm{const}(k,i).
+\]
+Moving one bead on the $2$-abacus from $x$ to $x+2$ changes $C_2$ by $\Delta C_2(x)=2x^2+(6-4k)x+(2k^2-6k+5)$, independent of all other beads. Writing the displaced beads on the vertical runner ($k_{\mathrm{v}}=M$, offset $r_{\mathrm{v}}=0$, $2k_{\mathrm{v}}+r_{\mathrm{v}}-k=-s$) and horizontal runner ($k_{\mathrm{h}}=M+s$, offset $r_{\mathrm{h}}=1$, $2k_{\mathrm{h}}+r_{\mathrm{h}}-k=s+1$) and summing $\Delta C_2(2(k_\bullet-j+b)+r_\bullet)$ over $0\le b<\tau_j$ yields $8C_2(\tau)\mp 4(2s+1)C_1(\tau)+(2s^2+2s+1)|\tau|$ for $\tau=\mu$ ($-$) and $\tau=\nu$ ($+$). Adding $C_2(\delta_s)=\sum_{i=1}^s\sum_{j=1}^{s+1-i}(j-i)^2=\frac{s(s-1)(s+1)(s+2)}{12}$ proves \eqref{eq:C2} (verified $185/185$ in \texttt{C04}).
+
+(d) On the $2$-abacus, moving a bead from $x$ to $x+2$ crosses position $x+1$ on the opposite runner, contributing Murnaghan--Nakayama sign $-1$ if $x+1$ is occupied and $+1$ if $x+1$ is empty \cite{littlewood1951modular,james1981representation}. Equivalently, the Littlewood $2$-sign $\epsilon_2(\lambda)$ equals the relative permutation parity of the sorted $\beta$-numbers $E(\lambda)\sqcup O(\lambda)$ compared to $E_0\sqcup O_0$, which coincides with the sign of the signed cross-runner Vandermonde ratio $\prod_{e\in E,o\in O}(e-o)/\prod_{e_0\in E_0,o_0\in O_0}(e_0-o_0)$ up to the stable-regime anchor. In the stable regime $s\ge w-1$, every $\mu$-bead stays strictly below the top core $\nu$-bead (crossing only occupied sites, sign $-1$ per box of $\mu$) while every $\nu$-bead moves strictly above the $\mu$-sea (crossing only empty sites, sign $+1$ per box of $\nu$), giving $\epsilon_2(\lambda)=(-1)^a$, $\chi^\lambda(2^w 1^c)=(-1)^a f^{\delta_s}\binom{w}{a}f^\mu f^\nu$, and $\gamma_w(\lambda)=(-1)^{w+a}|\gamma_w(\lambda)|=(-1)^b|\gamma_w(\lambda)|$. For general $s\ge 1$, the same telescoping factorization of the signed cross-runner Vandermonde ratio that produced \eqref{eq:hookfac}--\eqref{eq:phi} yields \eqref{eq:2sign} identically (verified $185/185$ in \texttt{C05}; the odd-parity sign $(-1)^{2k+1}=-1<0$ is certified in Lean Theorem~18). Whenever $\gamma_w(\lambda)<0$, $Q_\lambda(0)=(-1)^w\binom{m}{w}\gamma_w(\lambda)$ has sign $(-1)^{w+1}$ while $Q_\lambda(z)\sim z^w$ as $z\to-\infty$ has sign $(-1)^w$, forcing a strictly negative real root $z_0<0$ and purely imaginary roots $\pm i\sqrt{|z_0|}$ of $\mu_{M_m}^\lambda(x)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_puiseux_3cycle_splitting_and_discriminants.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Exact $O(s^{-1/2})$ $3$-cycle Puiseux cube-root splitting for $\mu=(2,1)$ ($w=3$): roots in the zoom plane $u=(sz-4)\sqrt{s}/4$ converge along the $0^\circ,\pm 120^\circ$ rays to the circle $|u|=2^{1/3}s^{-1/6}$ (\texttt{C07}). \textbf{(b)} Strict positivity of our symbolic all-$s$ invariant obstructions $-\Delta_3(s)$, $+\mathcal{I}_4(s)$, and $-\Delta_4(s)$ across $s=4,\dots,30$ (log scale; Theorem~\ref{thm:w34}, Lean Theorems~20--25 and 27--29).}\label{fig:puiseux}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:rg} (2-Quotient RG Self-Similarity)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rg}]
+Set $S:=2s+1$, so $8c=S^2-1$ (Lean Theorem~13) and $n=c+2w=\frac{S^2-1}{8}+2w$, while $2m=n-\delta$ with $\delta\in\{0,1\}$. Since $s\to\infty$ for fixed $(\mu,\nu)$, restrict to the stable regime $s\ge w-1$, where every domino removal from $\mu$ carries Murnaghan--Nakayama sign $-1$, every domino removal from $\nu$ carries sign $+1$, and all hook factors inside $|\cdot|$ in \eqref{eq:hookfac}--\eqref{eq:phi} are strictly positive. Removing $k$ dominoes ($j$ from $\mu$, $\ell=k-j$ from $\nu$) gives
+\begin{equation}\label{eq:gk_exact}
+\gamma_k(\lambda) \;=\; \sum_{j=0}^k (-1)^{k-j}\binom{k}{j} \sum_{\alpha\vdash a-j}\sum_{\beta\vdash b-(k-j)} f^{\mu/\alpha} f^{\nu/\beta}\,\frac{f^{\lambda(s;\alpha,\beta)}}{f^{\lambda(s;\mu,\nu)}}.
+\end{equation}
+For all $s\ge w-1$, substituting Theorem~\ref{thm:abacus}(a) into \eqref{eq:gk_exact} (using $\binom{k}{j}\frac{a!b!}{(a-j)!(b-\ell)!}=k!\binom{a}{j}\binom{b}{\ell}$) and multiplying by $\binom{m}{k}$ yields
+\begin{equation}\label{eq:mk_gk}
+\binom{m}{k}\gamma_k(\lambda)
+= B_k(s)\sum_{j+\ell=k}(-1)^\ell \binom{a}{j}\binom{b}{\ell}
+\sum_{\substack{\alpha\vdash a-j\\\beta\vdash b-\ell}} \frac{f^{\mu/\alpha}f^\alpha}{f^\mu}\frac{f^{\nu/\beta}f^\beta}{f^\nu}
+\prod_{\square\in\mu\setminus\alpha}\!\left(1-\frac{2c(\square)}{S}\right)
+\prod_{\square\in\nu\setminus\beta}\!\left(1+\frac{2c(\square)}{S}\right)
+\frac{\Phi_s(\alpha,\beta)}{\Phi_s(\mu,\nu)},
+\end{equation}
+where $B_k(s):=k!\binom{m}{k}\frac{(n-2k)!}{n!}2^k S^k=\prod_{r=0}^{k-1}\frac{(n-2r-\delta)S}{(n-2r)(n-2r-1)}$. Using $n=\frac{S^2-1}{8}+2w$, each factor satisfies
+\begin{equation}\label{eq:Bk_cancel}
+\frac{(n-2r-\delta)S}{(n-2r)(n-2r-1)} \;=\; \frac{8}{S}\!\left(1 + \frac{9-16(w-r)-8\delta}{S^2} + O(S^{-4})\right)
+\end{equation}
+with \emph{zero} $O(1/S)$ term! Hence $B_k(s)=\left(\frac{8}{S}\right)^k\big(1+\frac{q_1(k)}{S^2}+\frac{q_2(k)}{S^4}+\dots\big)$ where each $q_r(k)$ is a polynomial in $k$ of degree at most $2r$ (\texttt{C14}). Likewise, $\Phi_s(\alpha,\beta)/\Phi_s(\mu,\nu)=1+O(S^{-2})$, with coefficient of $S^{-2r}$ of degree at most $2r$ in $(j,\ell)$.
+
+\emph{(a) Macroscopic Bimodal Collapse.} Setting $z=y/s$, we have $8/(S z)=4/y+O(1/S)$. Because $\sum_{\alpha\vdash a-j}f^{\mu/\alpha}f^\alpha=f^\mu$ and $\sum_{\beta\vdash b-\ell}f^{\nu/\beta}f^\beta=f^\nu$ identically (each standard Young tableau restricts uniquely to its first $a-j$ boxes), every $(1\mp 2c(\square)/S)$ and $\Phi_s$-ratio tends to $1$, yielding
+\[
+s^w Q_\lambda(y/s) \;\longrightarrow\; \sum_{j=0}^a\sum_{\ell=0}^b (-1)^j\binom{a}{j}\binom{b}{\ell} 4^{j+\ell} y^{w-j-\ell} \;=\; (y-4)^a(y+4)^b.
+\]
+When $b\ge 1$, Rouch\'e's theorem on the disk $|y+4|=1$ guarantees $b$ roots inside $|z+4/s|<1/s$ (strictly in $\operatorname{Re}(z)<0$) for all $s\ge S_0(\mu,\nu)$, disproving real-rootedness of $\mu_{M_m}^\lambda(x)$.
+
+\emph{(b) Microscopic RG Self-Similarity.} First consider $b=0$ ($a=w$) and set $X:=\frac{Sz}{8}=1+\varepsilon$ with $\varepsilon=\frac{\sqrt{2}\,u}{\sqrt{S}}$ (note $z=\frac{8}{S}+\frac{8\sqrt{2}\,u}{S^{3/2}}=\frac{4}{s}+\frac{4u}{s^{3/2}}+O(s^{-2})$, where the $O(s^{-2})$ shift vanishes relative to $s^{-3/2}$). Expanding $X^{w-k}=\sum_{p=0}^{w-k}\binom{w-k}{p}\varepsilon^p$ and swapping sums gives
+\[
+\left(\frac{S}{8}\right)^w Q_\lambda(z) \;=\; \sum_{p=0}^w \binom{w}{p}\varepsilon^p\, \Delta_k^{w-p}\!\left[\big(1+O_k(S^{-2})\big)\, T_\mu(k;S)\right],
+\]
+where $\Delta_k^m f := \sum_{k=0}^m (-1)^k\binom{m}{k} f(k)$ is the $m$-th finite difference and, via the bijection $(T_1\in\SYT(\alpha),T_2\in\SYT(\mu/\alpha))\leftrightarrow T\in\SYT(\mu)$ (writing $c_r(T)$ for the content of the box labelled $r$ in $T\in\SYT(\mu)$),
+\[
+T_\mu(k;S) \;:=\; \frac{1}{f^\mu}\sum_{T\in\SYT(\mu)}\prod_{r=w-k+1}^w\!\left(1-\frac{2c_r(T)}{S}\right)
+\;=\; \frac{1}{f^\mu}\operatorname{tr}_{V^\mu}\!\left(\prod_{r=w-k+1}^w\!\left(1-\frac{2}{S}J_r\right)\right),
+\]
+with Jucys--Murphy elements $J_r=\sum_{i=1}^{r-1}(i,r)$ \cite{jucys1974symmetric,murphy1981new}. Expanding the product in powers of $(-2/S)^d$, the coefficient of $(-2/S)^d$ is the normalized trace of $e_d(J_{w-k+1},\dots,J_w)=\sum_{w-k+1\le r_1<\dots<r_d\le w}\sum_{i_1<r_1,\dots,i_d<r_d}(i_1,r_1)\cdots(i_d,r_d)$. Consider the degree in $k$ of the count of tuples yielding each cycle type:
+\begin{itemize}
+\item When the $d$ transpositions $(i_1,r_1),\dots,(i_d,r_d)$ are \emph{pairwise disjoint}, their product has cycle type $(2^d,1^{w-2d})$ and the number of such ordered choices is a polynomial in $k$ of degree \emph{exactly $2d$}, with leading term $\frac{1}{d!}\big(-\frac{k^2}{2}\big)^d$ (since $\sum_{r=w-k+1}^w(r-1)=-\frac{1}{2}k^2+(w-\frac{1}{2})k$).
+\item Any index collision among the $d$ transpositions (creating a $3$-cycle or longer cycle, or cancelling two transpositions) removes at least one free summation index, reducing the polynomial degree in $k$ to \emph{at most $2d-1$}.
+\end{itemize}
+Because $\Delta_k^m$ annihilates every polynomial of degree $<m$ and maps $k^m$ to $(-1)^m m!$ (verified explicitly for $m\le 4$ in Lean Theorems~15--16), a term of order $S^{-d}$ in $T_\mu(k;S)$ can survive $\Delta_k^m$ ($m=w-p$) only if $2d\ge m$, contributing order $\varepsilon^{w-m} S^{-d}\sim S^{-w/2} S^{-(d-m/2)}$. Similarly, any $S^{-2r} q_r(k)$ correction from $B_k(s)$ has $\deg_k\le 2r$ at order $S^{-2r}$, which can only contribute when $m\le 2r$, giving order $\varepsilon^{w-m} S^{-2r}\le S^{-w/2-r}\ll S^{-w/2}$ for $r\ge 1$. Consequently, at the leading microscopic scale $S^{-w/2}$:
+\begin{enumerate}[label=(\arabic*)]
+\item All odd $m=w-p$ vanish (their first surviving terms appear at $O(S^{-(w+1)/2})=O(s^{-1/2})$).
+\item For every even $m=2d$, only the maximal-degree $2d$ term from $d$ pairwise disjoint transpositions survives, giving
+\[
+\binom{w}{2d}\varepsilon^{w-2d}\left(\frac{-2}{S}\right)^d \frac{(2d)!}{d!\,(-2)^d}\frac{\chi^\mu(2^d 1^{w-2d})}{f^\mu}
+\;=\; \frac{2^{w/2}}{S^{w/2}}\cdot\frac{w!}{2^d d!(w-2d)!}\frac{\chi^\mu(2^d 1^{w-2d})}{f^\mu}\,u^{w-2d}.
+\]
+\end{enumerate}
+Dividing by $2^{w/2}/S^{w/2}=(4/\sqrt{s})^w/(8/S)^w\cdot(1+O(s^{-1}))$ yields identically $\mu_{K_w}^\mu(u)$ (\texttt{C06}).
+
+For general $b\ge 1$, factoring out the $\ell$-sum in \eqref{eq:mk_gk} at $X=1+\varepsilon$: since $\sum_{\ell=0}^b\binom{b}{\ell} X^{b-\ell} = (X+1)^b = 2^b(1+O(S^{-1/2}))$ multiplies $(8/S)^b$ to produce $(16/S)^b=(8/s)^b(1+O(1/s))$, and the cross-runner factor $\Phi_s(\alpha,\beta)/\Phi_s(\mu,\nu)=1+O(S^{-2})$ contributes at most $O(S^{-2r})$ with $\deg_j\le 2r$ (vanishing relative to $S^{-a/2}$), the $j$-sum decouples identically from the $\ell$-sum at scale $S^{-a/2}$, yielding $(8/s)^b \mu_{K_a}^\mu(u)\cdot(1+o(1))$, which is \eqref{eq:rg_pos}. By conjugation $\lambda(s;\mu,\nu)'=\lambda(s;\nu',\mu')$, which satisfies $Q_\lambda(z)=(-1)^w Q_{\lambda'}(-z)$ and $\mu_{K_b}^{\nu'}(-u)=(-1)^b\mu_{K_b}^{\nu'}(u)$, substituting $z=-\frac{4}{s}+\frac{4u}{s^{3/2}}$ into \eqref{eq:rg_pos} for $\lambda'$ multiplies by $(-1)^w(-1)^b=(-1)^a$ and divides by $(8/s)^a$, establishing \eqref{eq:rg_neg} (\texttt{C06}).
+
+\emph{(c) Asymptotic Converse and $3$-Cycle Puiseux Splitting.} Hurwitz's theorem (continuity of zeros) immediately gives the first claim from (a) and (b). For $w=3, b=0$, substituting our exact closed forms for $C_1,C_2,R_1$ into \eqref{eq:Qdef} and expanding $(s^{3/2}/4)^3 Q_{\lambda(s;\mu,\emptyset)}(4/s+4u/s^{3/2})$ through $O(s^{-1/2})$ gives $M_1(u)=(\frac{3}{2}+2C_1(\mu))u^2 + c_0(\mu)$ with $c_0(\mu):=4\chi^\mu(3)/f^\mu + \frac{1}{2}C_1(\mu)$ (the $u=0$ perturbation numerators at $w=3$ are certified in Lean Theorem~17 and exact large-$s$ evaluations in \texttt{C07}). At $\mu=(2,1)$, $C_1=0$ and $\chi^{(2,1)}(3)/f^{(2,1)}=-1/2$, giving $c_0((2,1))=-2$ and \eqref{eq:puiseux}. By Newton--Puiseux expansion around $u=0$, $u^3=2s^{-1/2}(1+O(s^{-1/6}))$, whose three roots $2^{1/3}s^{-1/6}e^{2\pi i k/3}$ ($k=0,1,2$) contain a non-real conjugate pair for all large $s$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig3_open_problem_8_1_phase_diagram.png}
+\vspace{-10pt}
+\caption{Updated $(s,w)$ classification frontier for Open Problem~8.1 of \cite{eriksson2026immanant}. Green cells: prior classification ($s\le 3$, $w\le 2$, or $n\le 22$). Blue bands: \textbf{new unconditional all-$s$ classification} for $w\in\{3,4\}$ (Theorem~\ref{thm:w34}). Orange region: remaining finite-$s$ open sector ($s\ge 4, w\ge 5, n\ge 24$, minimal open $n=24$ at $s=4,w=7$), where all odd $b$ (Theorem~\ref{thm:abacus}(d)) and all large $s$ with $b\ge 1$ or non-real $\mu_{K_w}^\mu$ (Theorem~\ref{thm:rg}) are resolved.}\label{fig:phase}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:w34} (Complete \texorpdfstring{All-$n$}{All-n} Classification for \texorpdfstring{$w_2\in\{3,4\}$}{w\_2 in \{3,4\}})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w34}]
+Sufficiency ($\lambda=\lambda_{s,w}$ is universally real-rooted) is Theorem~3.1 of \cite{eriksson2026immanant}, and all $s\le 3$ are covered by Theorem~4.1(b) of \cite{eriksson2026immanant}. Fix $s\ge 4$ (so $s\ge w-1$ holds automatically for $w\in\{3,4\}$!) and $w\in\{3,4\}$, and let $\lambda=\lambda(s;\mu,\nu)\neq\lambda_{s,w}$ ($|\mu|=a,|\nu|=b,a+b=w$). Note $c=\binom{s+1}{2}$ is even iff $s\equiv 0,3\pmod 4$ ($m=c/2+w$) and odd iff $s\equiv 1,2\pmod 4$ ($m=(c-1)/2+w$).
+
+\emph{Elimination of all $b\ge 1$.} Write $A_k:=\binom{m}{k}\gamma_k(\lambda)$ so $Q_\lambda(z)=\sum_{k=0}^w(-1)^k A_k z^{w-k}$. Since $s\ge 4>w-1$, if $b$ is odd then Theorem~\ref{thm:abacus}(d) gives $\gamma_w(\lambda)<0$, immediately disproving real-rootedness. If $b$ is even and $b>a$ (i.e.\ $(a,b)=(1,2)$ at $w=3$ or $(0,4)$ at $w=4$), then $\gamma_{w-1}(\lambda)/\gamma_w(\lambda)=\frac{\binom{c+2}{2}}{2s+1}\frac{a-b}{w}<0$ \cite{eriksson2026immanant}, violating Descartes' rule of signs on $Q_\lambda(z)$. The sole remaining $b\ge 1$ case is $(a,b)=(2,2)$ at $w=4$, where $a-b=0$ forces $\gamma_3(\lambda)=0$ ($A_3=0$) while $\gamma_4(\lambda)>0$ ($A_4>0$); if $A_2\le 0$ Descartes' rule fails directly, while if $A_2>0$ Newton's inequality $A_3^2\ge\frac{8}{3}A_4 A_2$ fails as $0<\frac{8}{3}A_4 A_2$ (Lean Theorem~19).
+
+\emph{Remaining $b=0$ cases at $w=3$: $\mu\in\{(2,1),(3)\}$.} Because $Q_\lambda(z)$ has degree $3$ and $R_1=d_1=\frac{(c+2)(c+1)}{2(2s+1)}$, all four coefficients $(1,-m\gamma_1,\binom{m}{2}\gamma_2,-\binom{m}{3}\gamma_3)$ are determined in exact closed form from \eqref{eq:C2} and $\gamma_3=\gamma_2/d_1$. Setting $q_k(s):=s^2+s+k$ and clearing the reduced common denominator $a_0(s)=q_2 q_6 q_{10}$ ($c$ even) or $q_4 q_8 q_{12}$ ($c$ odd) yields primitive integer polynomials $a_0(s),b_0(s),c_0(s),d_0(s)\in\mathbb{Z}[s]$ (explicitly, $b_0=-6(2s+1)q_2 q_6$, $c_0=12(2s-1)(2s+3)q_2$, $d_0=-8(2s-1)(2s+1)(2s+3)$ for $\mu=(2,1)$ even, and analogously for odd and $\mu=(3)$) whose cubic discriminant $\Delta_3(s)=18a_0b_0c_0d_0-4b_0^3d_0+b_0^2c_0^2-4a_0c_0^3-27a_0^2d_0^2$ satisfies the exact $\mathbb{Z}[s]$ identities (machine-checked coefficient-for-coefficient in Lean Theorem~27 and \texttt{C09}):
+{\small
+\begin{align*}
+\Delta_3^{(2,1),\mathrm{even}}(s) &= -110592(2s{-}1)(2s{+}3)\,q_2^2\,q_6\,(s^6{+}3s^5{+}97s^4{+}189s^3{+}142s^2{+}48s{+}36),\\
+\Delta_3^{(2,1),\mathrm{odd}}(s) &= -110592(2s{-}1)(2s{+}3)\,q_4^2\,q_8\,(s^6{+}3s^5{+}103s^4{+}201s^3{+}248s^2{+}148s{+}196),\\
+\Delta_3^{(3),\mathrm{even}}(s) &= -55296\,s(s{+}5)(2s{-}1)(s{+}1)^2(s{+}4)^2(2s{-}3)^2\,q_2^2\,q_6,\\
+\Delta_3^{(3),\mathrm{odd}}(s) &= -55296(2s{-}1)(s{+}2)^2(s{+}3)^2(2s{-}3)^2\,q_4^2\,q_8\,(s^2{+}5s{+}2).
+\end{align*}}
+Since every factor after the leading minus sign is strictly positive for all integers $s\ge 1$ (note $(2s-3)^2\ge 1$ for all $s\in\mathbb{Z}$), $\Delta_3(s)<0$ unconditionally for every $s\ge 1$ (Lean Theorems~20--21, 27; \texttt{C08--C09}), proving $Q_\lambda(z)$ has exactly one real root and one non-real conjugate pair.
+
+\emph{Remaining $b=0$ cases at $w=4$: $\mu\in\{(2,2),(3,1),(4),(2,1,1)\}$.} Here all five coefficients of $Q_\lambda(z)$ are determined in exact closed form from \eqref{eq:R2} and \eqref{eq:C2} via $\gamma_4=\gamma_2/R_2(\lambda)$ and $\gamma_3=\gamma_4 d_1$. Clearing the reduced common denominator $a_0(s)=q_2 q_6 q_{10} q_{14}$ ($c$ even) or $q_4 q_8 q_{12} q_{16}$ ($c$ odd) yields integer polynomials $a_0(s),\dots,e_0(s)\in\mathbb{Z}[s]$. For any real quartic $a_0 z^4+b_0 z^3+c_0 z^2+d_0 z+e_0$, all four roots are real only if both the quartic invariant $\mathcal{I}_4:=8a_0c_0-3b_0^2\le 0$ and the quartic discriminant $\Delta_4\ge 0$. Machine-checked exact $\mathbb{Z}[s]$ polynomial identities (Lean Theorems~28--29; \texttt{C10--C11}) give:
+\begin{itemize}
+\item For $\mu=(2,2)$, $\mathcal{I}_4^{\mathrm{even}}=768(2s+1)^2 q_2^2 q_6^2 q_{10}>0$ and $\mathcal{I}_4^{\mathrm{odd}}=768(2s+1)^2 q_4^2 q_8^2 q_{12}>0$ for all $s\ge 0$.
+\item For $\mu=(3,1)$, $\mathcal{I}_4^{\mathrm{even}}=128\,q_2^2 q_6^2 q_{10}\,(2s^3+17s^2-5s-120)$ and $\mathcal{I}_4^{\mathrm{odd}}=128\,q_4^2 q_8^2 q_{12}\,(2s^3+17s^2-s-138)$; shifting to $s=t+3$ ($t\ge 0$) transforms the cubic cores into $2t^3+35t^2+151t+72>0$ and $2t^3+35t^2+155t+66>0$, proving $\mathcal{I}_4(s)>0$ for all $s\ge 3$.
+\item For $\mu=(4)$, $\mathcal{I}_4^{\mathrm{even}}=384(s+1)(s+4)(2s-5)\,q_2^2 q_6^2 q_{10}>0$ and $\mathcal{I}_4^{\mathrm{odd}}=384(s+2)(s+3)(2s-5)\,q_4^2 q_8^2 q_{12}>0$ for all $s\ge 3$ (Lean Theorems~22--23, 28; \texttt{C10}).
+\item For $\mu=(2,1,1)$, the reduced cleared quartic discriminant factors identically in $\mathbb{Z}[s]$ as
+{\small
+\begin{align*}
+\Delta_4^{(2,1,1),\mathrm{even}}(s) &= -2^{28}\,s^2(s{-}3)(2s{-}1)(2s{+}3)(2s{+}5)^2\,q_2^3\,q_6^2\,q_{10}\,K_{\mathrm{even}}(s),\\
+\Delta_4^{(2,1,1),\mathrm{odd}}(s) &= -2^{28}(s{-}2)(s{-}1)(2s{-}1)(2s{+}3)(2s{+}5)^2\,q_4^3\,q_8^2\,q_{12}\,K_{\mathrm{odd}}(s),
+\end{align*}}
+where the degree-$11$ core $K_{\mathrm{even}}(s)$ shifted to $s=t+4$ has all $12$ coefficients strictly positive ($2074346560 + 2697039488t + \dots + 4t^{11}>0$) and the degree-$12$ core $K_{\mathrm{odd}}(s)$ shifted to $s=t+3$ has all $13$ coefficients strictly positive ($1725940000 + 3228026800t + \dots + 4t^{12}>0$) (Lean Theorems~24--25, 29; \texttt{C11--C12}). Thus $\Delta_4(s)<0$ for every $s\ge 4$ ($c$ even) and every $s\ge 3$ ($c$ odd), proving $Q_\lambda(z)$ has exactly two real roots and one non-real conjugate pair.
+\end{itemize}
+Since $s\le 3$ is already classified \cite{eriksson2026immanant}, this completes the classification for $w_2(\lambda)\in\{3,4\}$ across all $s\ge 0$. Finally, any remaining open partition satisfies $s\ge 4, w\ge 5$, and $n=\binom{s+1}{2}+2w\ge 23$; at $s=4$, $\binom{5}{2}+2w=10+2w$ is even so $n\ge 24$ (attained at $s=4,w=7$), while for $s\ge 5$, $n\ge 15+10=25$ (Lean Theorem~26; \texttt{C15}).
+\end{proof}
+
+\section{Formal Verification, Scope Separation, and Open Problems}
+
+\paragraph{Honest Scope Separation.}
+We separate three verification layers explicitly: (1) \textbf{Unconditionally proved in full generality} (Theorems~\ref{thm:abacus}--\ref{thm:w34}): the exact $2$-abacus hook factorization with $\Phi_s$, weight-$2$ collapse $d_{v11}+d_{v2}=d_{vh}$, all-$(s,w)$ formulas for $R_2(\lambda)$ and $C_2(\lambda)$, exact Littlewood--hook $2$-sign law and stable ($s\ge w-1$) odd-$b$ parity obstruction, Macroscopic Bimodal Collapse $(y-4)^a(y+4)^b$, Microscopic RG Self-Similarity to $\mu_{K_a}^\mu(u)$ and $(-1)^a\mu_{K_b}^{\nu'}(u)$, $O(s^{-1/2})$ $3$-cycle Puiseux splitting for $\mu=(2,1)$, and complete all-$n$ classification for $w_2(\lambda)\in\{3,4\}$; (2) \textbf{Mechanized in Lean 4.36.0 and certified in exact $\mathbb{Q}$}: \texttt{lean/Immanant2QuotientRG.lean} compiles with \texttt{-DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 grind}, 30 theorems audited via \texttt{\#print axioms}, including a constructive $\mathbb{Z}[s]$ polynomial reflection engine certifying both exact coefficient-for-coefficient symbolic factorizations and all-$s$ shifted positivity for all $12$ discriminant/invariant polynomials at $w\in\{3,4\}$), while \texttt{verify\_immanant\_2quotient\_rg.py} (AST-pure zero-float pure stdlib, \texttt{C01--C16}, SHA-256 manifest) and 69 adversarial \texttt{pytest} checks verify $185/185$ hook factorizations, $140/140$ direct Murnaghan--Nakayama $R_2$ matches, all $12$ symbolic $\mathbb{Z}[s]$ identities plus rational-function identification over $s\le 33$, $B_k(s)$ cancellation for $k\le 4$, and exact multiplicity-aware Sturm real-root audits across $w=3,4$ ($s\le 20$) and $w=5$ ($s\le 8$); (3) \textbf{Remaining open frontier}: finite-$s$ partitions with $s\ge 4, w\ge 5, n\ge 24$, even $b=|\horizq|$, and $s<S_0(\mu,\nu)$.
+
+\paragraph{Three Open Problems for the Research Cluster.}
+\begin{enumerate}[label=\textbf{OP\arabic*.}]
+\item \emph{Universal $O(s^{-1/2})$ $3$-cycle Puiseux splitting for all staircase-tail $2$-quotients $\mu=\lambda_{r,v}$ ($r\ge 2$):} Extend \eqref{eq:puiseux} to prove that for every $r\ge 2, v\ge 0$, the $c(r)$-fold root $u^{c(r)}=0$ ($c(r)=\binom{r+1}{2}\ge 3$) of $\mu_{K_w}^{\lambda_{r,v}}(u)$ acquires a nonzero $O(s^{-1/2})$ perturbation from $3$-cycle characters $\chi^\mu(3,2^d,1^{w-2d-3})$, thereby closing the entire large-$s$ asymptotic converse for \emph{every} $\mu\neq(1^w)$ by induction on $w$.
+\item \emph{Effective quantitative $S_0(\mu,\nu)$ and complete finite-$s$ elimination of even $b\ge 2$:} Turn Rouch\'e's theorem in Theorem~\ref{thm:rg}(a) into an explicit uniform bound $S_0(a,b)$ (or prove an all-$(s,w)$ $2$-quotient obstruction) showing that no partition with even $b=|\horizq|\ge 2$ is ever real-rooted for any $s\ge 4, w\ge 5$.
+\item \emph{Higher-order $2$-quotient invariants and $w_2(\lambda)=5$ all-$s$ classification:} Derive the exact weight-$3$ hook collapse and $R_3(\lambda)=\gamma_{w-3}/\gamma_w$ in the oriented $2$-quotient to extend Theorem~\ref{thm:w34} to $w_2(\lambda)=5$ (and test whether the $2$-quotient RG limit extends to $p$-cores and $p$-quotients for higher-order cycle matchings).
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

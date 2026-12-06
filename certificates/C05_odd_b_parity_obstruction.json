@@ -1,0 +1,9 @@
+{
+  "certificate_id": "C05",
+  "hook_sign_exact_matches": 185,
+  "partitions_checked": 185,
+  "stable_regime_odd_b_checked": 48,
+  "stable_regime_odd_b_negative": 48,
+  "title": "Exact Littlewood-Hook 2-Sign Law (185/185) & Odd-b Parity Obstruction for s >= w - 1",
+  "verified": true
+}

@@ -1,0 +1,55 @@
+{
+  "certificate_id": "C13",
+  "checks": [
+    {
+      "asymptotic_target": [
+        1,
+        -4,
+        -16,
+        64
+      ],
+      "mu": [
+        1,
+        1
+      ],
+      "neg_root_interval": [
+        "-5/12",
+        "-3/12"
+      ],
+      "nu": [
+        1
+      ],
+      "s": 12,
+      "scaled_coeffs": [
+        "1",
+        "-348/83",
+        "-10672/747",
+        "1067200/19671"
+      ],
+      "sign_change_certified": true
+    },
+    {
+      "asymptotic_target_k0_k1": [
+        1,
+        -4
+      ],
+      "mu": [
+        1,
+        1,
+        1
+      ],
+      "nu": [
+        1,
+        1
+      ],
+      "s": 12,
+      "scaled_coeffs_k0_k1": [
+        "1",
+        "-164/29"
+      ],
+      "sturm_real_roots": 3
+    }
+  ],
+  "title": "Exact-Q Macroscopic Bimodal Collapse & Certified Negative-Disk / Complex Roots for b > 0",
+  "verified": true
+}

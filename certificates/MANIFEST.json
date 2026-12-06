@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "all_verified": true,
+  "total_certificates": 16,
+  "certificates": [
+    {
+      "certificate_id": "C01",
+      "file": "C01_2abacus_hook_factorization.json",
+      "verified": true,
+      "sha256": "db20e9d41809781585adef141983c0242f9677e97604f98f191d034bf207415b",
+      "bytes": 231
+    },
+    {
+      "certificate_id": "C02",
+      "file": "C02_weight2_hook_collapse.json",
+      "verified": true,
+      "sha256": "e34f633884fc94637dd29befa916699d08fcc703b10a950fc4049a91cefeebf1",
+      "bytes": 697
+    },
+    {
+      "certificate_id": "C03",
+      "file": "C03_exact_R2_closed_form.json",
+      "verified": true,
+      "sha256": "b102f896f43ba49ab060d8ed4d9ca26340141acf4cfc3a4ef36128307d8ab39c",
+      "bytes": 198
+    },
+    {
+      "certificate_id": "C04",
+      "file": "C04_exact_C2_2quotient.json",
+      "verified": true,
+      "sha256": "db2434b0cea55f17b1c8f523e755e5d820b134e7f4259ce00b3a697c27fa2e97",
+      "bytes": 190
+    },
+    {
+      "certificate_id": "C05",
+      "file": "C05_odd_b_parity_obstruction.json",
+      "verified": true,
+      "sha256": "c0dfea38b90dc35cf7700a3367d5ba6f36f2994920e6749e67f1d8532ba15002",
+      "bytes": 287
+    },
+    {
+      "certificate_id": "C06",
+      "file": "C06_microscopic_rg_limits_w234.json",
+      "verified": true,
+      "sha256": "776feaa7e56a81aff649c7c4fd9de9aaa16d6e1de174f67dd501d0124bc9dbe2",
+      "bytes": 3167
+    },
+    {
+      "certificate_id": "C07",
+      "file": "C07_puiseux_3cycle_perturbation.json",
+      "verified": true,
+      "sha256": "550d2e7ca6871cc9cded0df517f8a4db1cf6728dbc8ecfe5f43abb87de8a97c3",
+      "bytes": 697
+    },
+    {
+      "certificate_id": "C08",
+      "file": "C08_w3_sturm_audit_s1_to_20.json",
+      "verified": true,
+      "sha256": "3ea9ca89aacb6b792b73f395cf594024557362c0e676006454869ade1740b89d",
+      "bytes": 173
+    },
+    {
+      "certificate_id": "C09",
+      "file": "C09_w3_symbolic_all_s_certs.json",
+      "verified": true,
+      "sha256": "7f26346ba9665a05dc4a8d4298112490e7771f4efcf7dbaf33470b6bcef3a329",
+      "bytes": 382
+    },
+    {
+      "certificate_id": "C10",
+      "file": "C10_w4_P4_positive_certs.json",
+      "verified": true,
+      "sha256": "69949dedf4891207cfa5636a72e62cbd18c7a718e6c5d4d5c090d4703a2e533f",
+      "bytes": 325
+    },
+    {
+      "certificate_id": "C11",
+      "file": "C11_w4_Delta4_negative_certs.json",
+      "verified": true,
+      "sha256": "c28b0fc5ea314aeebad83bdf3ed3e060dc41bd107785ce4afb9130abfc4c2efd",
+      "bytes": 578
+    },
+    {
+      "certificate_id": "C12",
+      "file": "C12_w4_w5_sturm_audit.json",
+      "verified": true,
+      "sha256": "4b3112de27ccb99cef5ea2f8b16b8b840a913c8b730d071ff5b885df8f4a3f04",
+      "bytes": 237
+    },
+    {
+      "certificate_id": "C13",
+      "file": "C13_macroscopic_bimodal_collapse.json",
+      "verified": true,
+      "sha256": "7a4ab899ad40437d969e25db2cee1d69083e49bbdc17edb4f2d8fa365c058af7",
+      "bytes": 872
+    },
+    {
+      "certificate_id": "C14",
+      "file": "C14_S_cancellation_B_k.json",
+      "verified": true,
+      "sha256": "74c06842ebd94581a3150f6818eb859e7c58e924f974818b44cc0b0757d9dbb3",
+      "bytes": 960
+    },
+    {
+      "certificate_id": "C15",
+      "file": "C15_open_problem_8_1_frontier.json",
+      "verified": true,
+      "sha256": "b626d755b0d570445bf17cb96a8658d180395bff1a7cab801234cb184a38e748",
+      "bytes": 437
+    },
+    {
+      "certificate_id": "C16",
+      "file": "C16_ast_zero_float_audit.json",
+      "verified": true,
+      "sha256": "64b2a0c7a918c75da4abaa4c25306b76d06dcc41e0b54f5b5a3e44ceaf7314dc",
+      "bytes": 117
+    }
+  ]
+}

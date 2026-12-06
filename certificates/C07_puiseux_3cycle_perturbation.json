@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "abs_err_at_s400_lt_1_5": true,
+      "eval_at_s400": "330191520000/135944004797",
+      "exact_c0": "5/2",
+      "mu": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "abs_err_at_s400_lt_1_5": true,
+      "eval_at_s400": "-6176820640000/3126712110331",
+      "exact_c0": "-2",
+      "mu": [
+        2,
+        1
+      ]
+    },
+    {
+      "abs_err_at_s400_lt_1_5": true,
+      "eval_at_s400": "191459171360000/34393833213641",
+      "exact_c0": "11/2",
+      "mu": [
+        3
+      ]
+    }
+  ],
+  "certificate_id": "C07",
+  "title": "Exact O(s^{-1/2}) 3-Cycle Puiseux Perturbation Constant at u=0 for w=3 (Including mu=(2,1) -> -2)",
+  "verified": true
+}

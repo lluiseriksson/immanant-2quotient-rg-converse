@@ -1,0 +1,18 @@
+{
+  "certificate_id": "C10",
+  "i4_31_even_shifted_s3": [
+    72,
+    151,
+    35,
+    2
+  ],
+  "i4_31_odd_shifted_s3": [
+    66,
+    155,
+    35,
+    2
+  ],
+  "symbolic_identities_verified": 6,
+  "title": "Exact Symbolic Z[s] Identity & Positivity for All 6 w=4 Quartic Invariants I_4(s) > 0 (s >= 3)",
+  "verified": true
+}

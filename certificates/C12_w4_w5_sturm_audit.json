@@ -1,0 +1,8 @@
+{
+  "certificate_id": "C12",
+  "counterexamples_found": 0,
+  "title": "Exact Zero-Float Multiplicity-Aware Real-Root Audit for All w=4 (s=1..20) and w=5 (s=4..8)",
+  "verified": true,
+  "w4_cases_checked": 80,
+  "w5_cases_checked": 30
+}

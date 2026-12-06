@@ -1,0 +1,212 @@
+{
+  "certificate_id": "C06",
+  "exact_zoom_checks": [
+    {
+      "abs_err_lt_1_5": true,
+      "cluster": "positive",
+      "exact_zoom_val": "-16823960639167659078699/8335835083641758341001",
+      "limit_val": "-2",
+      "mu": [
+        1,
+        1,
+        1
+      ],
+      "nu": [],
+      "s": 10000,
+      "u": "1"
+    },
+    {
+      "abs_err_lt_1_5": true,
+      "cluster": "positive",
+      "exact_zoom_val": "8302602048917461521301/8335835083641758341001",
+      "limit_val": "1",
+      "mu": [
+        2,
+        1
+      ],
+      "nu": [],
+      "s": 10000,
+      "u": "1"
+    },
+    {
+      "abs_err_lt_1_5": true,
+      "cluster": "positive",
+      "exact_zoom_val": "34444291267302582121301/8335835083641758341001",
+      "limit_val": "4",
+      "mu": [
+        3
+      ],
+      "nu": [],
+      "s": 10000,
+      "u": "1"
+    },
+    {
+      "abs_err_lt_1_3": true,
+      "cluster": "negative",
+      "exact_zoom_val": "-36365425/32326784",
+      "limit_val": "-1",
+      "mu": [
+        1
+      ],
+      "nu": [
+        1,
+        1
+      ],
+      "s": 25,
+      "u": "0"
+    },
+    {
+      "abs_err_lt_1_3": true,
+      "cluster": "negative",
+      "exact_zoom_val": "-4726800/4339357",
+      "limit_val": "-1",
+      "mu": [
+        1
+      ],
+      "nu": [
+        1,
+        1
+      ],
+      "s": 36,
+      "u": "0"
+    }
+  ],
+  "partitions": [
+    {
+      "match": true,
+      "mu": [
+        1,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        2
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        1,
+        1,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "-3",
+        "0"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        2,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        3
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "-6",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        2,
+        1,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "-2",
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        2,
+        2
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "3"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        3,
+        1
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "2",
+        "0",
+        "-1"
+      ]
+    },
+    {
+      "match": true,
+      "mu": [
+        4
+      ],
+      "mu_Kw_coeffs": [
+        "1",
+        "0",
+        "6",
+        "0",
+        "3"
+      ]
+    }
+  ],
+  "title": "Exact Microscopic RG Limit Polynomials mu_{K_a}^mu(u) & Negative Cluster (-1)^a mu_{K_b}^{nu'}(u)",
+  "verified": true
+}

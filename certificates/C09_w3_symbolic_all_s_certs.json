@@ -1,0 +1,24 @@
+{
+  "certificate_id": "C09",
+  "symbolic_identities_verified": 4,
+  "title": "Exact Symbolic Z[s] Identity & Positivity for All 4 w=3 Cubic Discriminants (All s >= 1)",
+  "verified": true,
+  "w3_21_even_core_low_to_high": [
+    36,
+    48,
+    142,
+    189,
+    97,
+    3,
+    1
+  ],
+  "w3_21_odd_core_low_to_high": [
+    196,
+    148,
+    248,
+    201,
+    103,
+    3,
+    1
+  ]
+}

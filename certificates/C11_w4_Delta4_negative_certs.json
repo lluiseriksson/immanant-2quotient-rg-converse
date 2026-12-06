@@ -1,0 +1,35 @@
+{
+  "certificate_id": "C11",
+  "k_even_shifted_s4": [
+    2074346560,
+    2697039488,
+    1509594848,
+    479883112,
+    96700249,
+    13118105,
+    1272122,
+    109582,
+    13021,
+    1661,
+    128,
+    4
+  ],
+  "k_odd_shifted_s3": [
+    1725940000,
+    3228026800,
+    2633324000,
+    1227632568,
+    361918490,
+    71076155,
+    9623213,
+    917494,
+    65000,
+    5687,
+    893,
+    96,
+    4
+  ],
+  "symbolic_identities_verified": 2,
+  "title": "Exact Symbolic Z[s] Identity & Shifted Positivity for Both w=4 Delta_4(s) < 0 Certificates (mu=(2,1,1))",
+  "verified": true
+}

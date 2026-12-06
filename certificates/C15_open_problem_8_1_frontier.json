@@ -1,0 +1,27 @@
+{
+  "certificate_id": "C15",
+  "minimal_open_s_w_n": [
+    [
+      4,
+      7,
+      24
+    ]
+  ],
+  "new_minimal_open_dimension": 24,
+  "title": "Open Problem 8.1 Classification Frontier Summary (Unconditional w <= 4, Minimal Open n = 24)",
+  "unconditional_all_n_bound": 22,
+  "unconditional_all_s_weights": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "unconditional_all_w_cores": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "verified": true
+}
